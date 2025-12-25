@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Kernel/Config/Files/XML/UnlockAfterEmail.xml - Configuration file for UnlockAfterEmail module
+Copyright (C) 2025 Mario Enache.
+Znuny (https://www.znuny.org) is a trademark of Znuny GmbH.
+
+This software comes with ABSOLUTELY NO WARRANTY. For details, see
+the enclosed file COPYING for license information (AGPL). If you
+did not receive this file, see http://www.gnu.org/licenses/agpl.txt.
+-->
+<otrs_config version="2.0" init="Application">
+    <Setting Name="Ticket::EventModulePost###999-UnlockAfterEmail" Required="0" Valid="1">
+        <Description Translatable="1">Unlocks ticket after agent sends email reply.</Description>
+        <Navigation>Core::Event::Ticket</Navigation>
+        <Value>
+            <Hash>
+                <Item Key="Module">Kernel::System::Ticket::Event::UnlockAfterEmail</Item>
+                <Item Key="Event">(ArticleCreate)</Item>
+            </Hash>
+        </Value>
+    </Setting>
+</otrs_config>
